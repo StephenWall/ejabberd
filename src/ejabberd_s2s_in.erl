@@ -248,6 +248,7 @@ init([State, Opts]) ->
 		    ({dhfile, _}) -> true;
 		    ({cafile, _}) -> true;
 		    ({protocol_options, _}) -> true;
+		    ({sslconf, _}) -> true;
 		    (_) -> false
 		 end, Opts),
     TLSOpts2 = case proplists:get_bool(tls_compression, Opts) of
@@ -356,6 +357,7 @@ listen_options() ->
      {dhfile, undefined},
      {cafile, undefined},
      {protocol_options, undefined},
+     {sslconf, undefined},
      {tls, false},
      {tls_compression, false},
      {max_stanza_size, infinity},

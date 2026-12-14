@@ -106,6 +106,10 @@ opt_type(c2s_protocol_options) ->
     econf:and_then(
       econf:list(econf:binary(), [unique]),
       concat_binary($|));
+opt_type(c2s_sslconf) ->
+    econf:and_then(
+      econf:list(econf:binary(), [unique]),
+      concat_binary($|));
 opt_type(c2s_tls_compression) ->
     econf:bool();
 opt_type(ca_file) ->
@@ -387,6 +391,8 @@ opt_type(s2s_protocol_options) ->
     opt_type(c2s_protocol_options);
 opt_type(s2s_queue_type) ->
     econf:enum([ram, file]);
+opt_type(s2s_sslconf) ->
+    opt_type(c2s_sslconf);
 opt_type(s2s_timeout) ->
     econf:timeout(second, infinity);
 opt_type(s2s_tls_compression) ->
@@ -582,6 +588,7 @@ options() ->
      {c2s_ciphers, undefined},
      {c2s_dhfile, undefined},
      {c2s_protocol_options, undefined},
+     {c2s_sslconf, undefined},
      {c2s_tls_compression, undefined},
      {ca_file, iolist_to_binary(pkix:get_cafile())},
      {captcha_cmd, undefined},
@@ -706,6 +713,7 @@ options() ->
      {s2s_protocol_options, undefined},
      {s2s_queue_type,
       fun(Host) -> ejabberd_config:get_option({queue_type, Host}) end},
+     {s2s_sslconf, undefined},
      {s2s_timeout, timer:hours(1)},
      {s2s_tls_compression, undefined},
      {s2s_use_starttls, false},

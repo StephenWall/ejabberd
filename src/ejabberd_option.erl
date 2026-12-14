@@ -26,6 +26,7 @@
 -export([c2s_ciphers/0, c2s_ciphers/1]).
 -export([c2s_dhfile/0, c2s_dhfile/1]).
 -export([c2s_protocol_options/0, c2s_protocol_options/1]).
+-export([c2s_sslconf/0, c2s_sslconf/1]).
 -export([c2s_tls_compression/0, c2s_tls_compression/1]).
 -export([ca_file/0]).
 -export([cache_life_time/0, cache_life_time/1]).
@@ -141,6 +142,7 @@
 -export([s2s_max_retry_delay/0]).
 -export([s2s_protocol_options/0, s2s_protocol_options/1]).
 -export([s2s_queue_type/0, s2s_queue_type/1]).
+-export([s2s_sslconf/0, s2s_sslconf/1]).
 -export([s2s_timeout/0, s2s_timeout/1]).
 -export([s2s_tls_compression/0, s2s_tls_compression/1]).
 -export([s2s_use_starttls/0, s2s_use_starttls/1]).
@@ -321,6 +323,13 @@ c2s_protocol_options() ->
 -spec c2s_protocol_options(global | binary()) -> 'undefined' | binary().
 c2s_protocol_options(Host) ->
     ejabberd_config:get_option({c2s_protocol_options, Host}).
+
+-spec c2s_sslconf() -> 'undefined' | binary().
+c2s_sslconf() ->
+    c2s_sslconf(global).
+-spec c2s_sslconf(global | binary()) -> 'undefined' | binary().
+c2s_sslconf(Host) ->
+    ejabberd_config:get_option({c2s_sslconf, Host}).
 
 -spec c2s_tls_compression() -> 'false' | 'true' | 'undefined'.
 c2s_tls_compression() ->
@@ -970,6 +979,13 @@ s2s_queue_type() ->
 -spec s2s_queue_type(global | binary()) -> 'file' | 'ram'.
 s2s_queue_type(Host) ->
     ejabberd_config:get_option({s2s_queue_type, Host}).
+
+-spec s2s_sslconf() -> 'undefined' | binary().
+s2s_sslconf() ->
+    s2s_sslconf(global).
+-spec s2s_sslconf(global | binary()) -> 'undefined' | binary().
+s2s_sslconf(Host) ->
+    ejabberd_config:get_option({s2s_sslconf, Host}).
 
 -spec s2s_timeout() -> 'infinity' | pos_integer().
 s2s_timeout() ->

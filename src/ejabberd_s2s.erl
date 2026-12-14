@@ -163,10 +163,15 @@ tls_options(LServer, ServerHost, DefaultOpts) ->
 		   true -> TLSOpts4;
 		   false -> [{cafile, get_cafile(ServerHost)}|TLSOpts4]
 	       end,
+    TLSOpts6 = case ejabberd_option:s2s_sslconf(ServerHost) of
+                   undefined -> TLSOpts5;
+                   SSLConf -> lists:keystore(sslconf, 1, TLSOpts5,
+					       {sslconf, SSLConf})
+               end,
     case ejabberd_option:s2s_tls_compression(ServerHost) of
-	undefined -> TLSOpts5;
-	false -> [compression_none | TLSOpts5];
-	true -> lists:delete(compression_none, TLSOpts5)
+	undefined -> TLSOpts6;
+	false -> [compression_none | TLSOpts6];
+	true -> lists:delete(compression_none, TLSOpts6)
     end.
 
 -spec tls_required(binary()) -> boolean().

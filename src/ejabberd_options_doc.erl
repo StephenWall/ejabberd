@@ -491,6 +491,17 @@ doc() ->
              "  - no_sslv3",
              "  - cipher_server_preference",
              "  - no_compression"]}},
+     {c2s_sslconf,
+      #{value => "[Option, ...]",
+        desc =>
+            ?T("List of SSL CONF directives to configure c2s connections. "
+               "These map to OpenSSL's 'SSL_CONF_cmd()'. The default value is "
+               "empty. An example is shown below."), "",
+             ?T("You can use _`host_config`_ to specify this option per-vhost."), "",
+        example =>
+            ["c2s_sslconf:",
+             "  - MinProtocol TLSv1.2",
+             "  - Options -SessionTicket"]}},
      {c2s_tls_compression,
       #{value => "true | false",
         desc =>
@@ -1340,6 +1351,17 @@ doc() ->
                "the value of _`ca_file`_ will be used."), "",
              ?T("You can use _`host_config`_ to specify this option per-vhost."), ""
             ]}},
+     {s2s_sslconf,
+      #{value => "[Option, ...]",
+        desc =>
+            ?T("List of SSL CONF directives to use for s2s connections. "
+               "These map to OpenSSL's 'SSL_CONF_cmd()'. The default value is "
+               "empty.  An example is shown below."), "",
+             ?T("You can use _`host_config`_ to specify this option per-vhost."), "",
+        example =>
+            ["s2s_sslconf:",
+             "  - MinProtocol TLSv1.2",
+             "  - Options -SessionTicket"]}},
      {s2s_ciphers,
       #{value => "[Cipher, ...]",
         desc =>

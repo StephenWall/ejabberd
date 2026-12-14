@@ -837,6 +837,10 @@ listen_opt_type(protocol_options) ->
     econf:and_then(
       econf:list(econf:binary()),
       fun(Options) -> str:join(Options, <<"|">>) end);
+listen_opt_type(sslconf) ->
+    econf:and_then(
+      econf:list(econf:binary()),
+      fun(Options) -> str:join(Options, <<"|">>) end);
 listen_opt_type(tls_compression) ->
     econf:bool();
 listen_opt_type(tls) ->

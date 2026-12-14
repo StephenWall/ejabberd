@@ -390,10 +390,15 @@ tls_options(#{lserver := LServer, tls_options := DefaultOpts,
 		   CAFile -> lists:keystore(cafile, 1, TLSOpts4,
 					    {cafile, CAFile})
 	       end,
+    TLSOpts6 = case ejabberd_option:c2s_sslconf(LServer) of
+		   undefined -> TLSOpts5;
+		   SSLConf -> lists:keystore(sslconf, 1, TLSOpts5,
+					    {sslconf, SSLConf})
+	       end,
     case ejabberd_option:c2s_tls_compression(LServer) of
-	undefined -> TLSOpts5;
-	false -> [compression_none | TLSOpts5];
-	true -> lists:delete(compression_none, TLSOpts5)
+	undefined -> TLSOpts6;
+	false -> [compression_none | TLSOpts6];
+	true -> lists:delete(compression_none, TLSOpts6)
     end.
 
 tls_required(#{tls_required := TLSRequired}) ->
@@ -683,6 +688,7 @@ init([State, Opts]) ->
 		    ({dhfile, _}) -> true;
 		    ({cafile, _}) -> true;
 		    ({protocol_options, _}) -> true;
+		    ({sslconf, _}) -> true;
 		    (_) -> false
 		 end, Opts),
     TLSOpts2 = case proplists:get_bool(tls_compression, Opts) of
@@ -1192,6 +1198,7 @@ listen_options() ->
      {dhfile, undefined},
      {cafile, undefined},
      {protocol_options, undefined},
+     {sslconf, undefined},
      {tls, false},
      {tls_compression, false},
      {starttls, false},
